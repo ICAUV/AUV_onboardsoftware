@@ -176,8 +176,19 @@ void AP_Motors6DOF::setup_motors(motor_frame_class frame_class, motor_frame_type
         break;
 
     case SUB_FRAME_CUSTOM:
-        // Put your custom motor setup here
-        //break;
+        // ICAUV AUV1. Factors in moment space (FRD), + = positive moment/force.
+        // Thr column: + = upward thrust. Servo/ESC direction via SERVOn_REVERSED / MOT_n_DIRECTION.
+        _frame_class_string = "ICAUV_AUV1";
+        //                 Motor#            Roll    Pitch  Yaw    Thr   Fwd    Lat  Test
+        add_motor_raw_6dof(AP_MOTORS_MOT_1,  0,      0,     0,     0,    1.0f,  0,   1); // stern T500
+        add_motor_raw_6dof(AP_MOTORS_MOT_2,  0,      0,     1.0f,  0,    0,     0,   2); // bow lateral T200
+        add_motor_raw_6dof(AP_MOTORS_MOT_3, -0.5f,   0,     1.0f,  0,    0,     0,   3); // top fin
+        add_motor_raw_6dof(AP_MOTORS_MOT_4,  0.5f,   0,     1.0f,  0,    0,     0,   4); // bottom fin
+        add_motor_raw_6dof(AP_MOTORS_MOT_5,  1.0f,   0,     0,     0,    0,     0,   5); // right (stbd) fin
+        add_motor_raw_6dof(AP_MOTORS_MOT_6, -1.0f,   0,     0,     0,    0,     0,   6); // left (port) fin
+        add_motor_raw_6dof(AP_MOTORS_MOT_7,  0,      1.0f,  0,     1.0f, 0,     0,   7); // bow vertical T200   (Thr: placeholder until x_b, x_s)
+        add_motor_raw_6dof(AP_MOTORS_MOT_8,  0,     -1.0f,  0,     1.0f, 0,     0,   8); // stern vertical T200 (Thr: placeholder until x_b, x_s)
+        break;
 
     case SUB_FRAME_SIMPLEROV_3:
         _frame_class_string = "SIMPLEROV_3";
