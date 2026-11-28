@@ -182,10 +182,10 @@ void AP_Motors6DOF::setup_motors(motor_frame_class frame_class, motor_frame_type
         //                 Motor#            Roll    Pitch  Yaw    Thr   Fwd    Lat  Test
         add_motor_raw_6dof(AP_MOTORS_MOT_1,  0,      0,     0,     0,    1.0f,  0,   1); // stern T500
         add_motor_raw_6dof(AP_MOTORS_MOT_2,  0,      0,     1.0f,  0,    0,     0,   2); // bow lateral T200
-        add_motor_raw_6dof(AP_MOTORS_MOT_3, -0.5f,   0,     1.0f,  0,    0,     0,   3); // top fin
-        add_motor_raw_6dof(AP_MOTORS_MOT_4,  0.5f,   0,     1.0f,  0,    0,     0,   4); // bottom fin
-        add_motor_raw_6dof(AP_MOTORS_MOT_5,  1.0f,   0,     0,     0,    0,     0,   5); // right (stbd) fin
-        add_motor_raw_6dof(AP_MOTORS_MOT_6, -1.0f,   0,     0,     0,    0,     0,   6); // left (port) fin
+        add_motor_raw_6dof(AP_MOTORS_MOT_3,  0,      0,     0,     0,    0,     0,   3); // top fin: zeroed for low-speed tests (was Roll -0.5, Yaw 1)
+        add_motor_raw_6dof(AP_MOTORS_MOT_4,  0,      0,     0,     0,    0,     0,   4); // bottom fin: zeroed for low-speed tests (was Roll 0.5, Yaw 1)
+        add_motor_raw_6dof(AP_MOTORS_MOT_5,  0,      0,     0,     0,    0,     0,   5); // right (stbd) fin: zeroed for low-speed tests (was Roll 1)
+        add_motor_raw_6dof(AP_MOTORS_MOT_6,  0,      0,     0,     0,    0,     0,   6); // left (port) fin: zeroed for low-speed tests (was Roll -1)
         add_motor_raw_6dof(AP_MOTORS_MOT_7,  0,      1.0f,  0,     0.9f, 0,     0,   7); // bow vertical U2 Mini, x = +0.603 m (Thr = 0.542/0.603, Vehicle Properties v1.0)
         add_motor_raw_6dof(AP_MOTORS_MOT_8,  0,     -1.0f,  0,     1.0f, 0,     0,   8); // stern vertical U2 Mini, x = -0.542 m
         break;
