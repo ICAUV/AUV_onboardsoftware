@@ -186,8 +186,8 @@ void AP_Motors6DOF::setup_motors(motor_frame_class frame_class, motor_frame_type
         add_motor_raw_6dof(AP_MOTORS_MOT_4,  0.5f,   0,     1.0f,  0,    0,     0,   4); // bottom fin
         add_motor_raw_6dof(AP_MOTORS_MOT_5,  1.0f,   0,     0,     0,    0,     0,   5); // right (stbd) fin
         add_motor_raw_6dof(AP_MOTORS_MOT_6, -1.0f,   0,     0,     0,    0,     0,   6); // left (port) fin
-        add_motor_raw_6dof(AP_MOTORS_MOT_7,  0,      1.0f,  0,     1.0f, 0,     0,   7); // bow vertical T200   (Thr: placeholder until x_b, x_s)
-        add_motor_raw_6dof(AP_MOTORS_MOT_8,  0,     -1.0f,  0,     1.0f, 0,     0,   8); // stern vertical T200 (Thr: placeholder until x_b, x_s)
+        add_motor_raw_6dof(AP_MOTORS_MOT_7,  0,      1.0f,  0,     0.9f, 0,     0,   7); // bow vertical U2 Mini, x = +0.603 m (Thr = 0.542/0.603, Vehicle Properties v1.0)
+        add_motor_raw_6dof(AP_MOTORS_MOT_8,  0,     -1.0f,  0,     1.0f, 0,     0,   8); // stern vertical U2 Mini, x = -0.542 m
         break;
 
     case SUB_FRAME_SIMPLEROV_3:
